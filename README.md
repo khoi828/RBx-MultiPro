@@ -37,51 +37,6 @@
 
 ---
 
-## Why Images Appear Broken on GitHub (and How to Fix It)
-
-Currently on [`khoi828/RBx-MultiPro`](https://github.com/khoi828/RBx-MultiPro) (`main` branch), only two files exist in the repository root: `LICENSE` and `README.md`.
-
-Because this README uses relative paths (`assets/app_logo.png` and `assets/screenshots/*.png`), GitHub tries to load them from:
-
-```text
-https://github.com/khoi828/RBx-MultiPro/raw/main/assets/app_logo.png
-https://github.com/khoi828/RBx-MultiPro/raw/main/assets/screenshots/control_center.png
-https://github.com/khoi828/RBx-MultiPro/raw/main/assets/screenshots/accounts.png
-https://github.com/khoi828/RBx-MultiPro/raw/main/assets/screenshots/optimizer.png
-https://github.com/khoi828/RBx-MultiPro/raw/main/assets/screenshots/bootstrappers.png
-```
-
-Since the `assets/` folder has not been uploaded to `main`, all 5 requests return **HTTP 404**, so GitHub displays a **broken image icon with underlined alt text** instead of the logo and screenshots (the Shields.io badges still work because they load from external URLs via `camo.githubusercontent.com`).
-
-### Fix Option 1 — Upload `assets/` via Git (Recommended)
-
-Run from your local project folder (`D:\rbx-multi-pro`):
-
-```powershell
-git init
-git remote add origin https://github.com/khoi828/RBx-MultiPro.git
-git fetch origin
-git checkout -B main origin/main
-git add assets/ README.md
-git commit -m "Add logo and interface screenshots"
-git push -u origin main
-```
-
-(If you also want the source code on GitHub, add `src/`, `rust_core/src/`, `rust_core/Cargo.toml`, `rust_core/Cargo.lock`, `tools/`, `build.ps1`, `CMakeLists.txt` — **never** add `rbx_accounts.db`, `rbx_multi_config.ini`, or logs.)
-
-### Fix Option 2 — Upload via GitHub Web UI
-
-1. Open `https://github.com/khoi828/RBx-MultiPro`.
-2. Click **Add file → Upload files**.
-3. Drag and drop the entire `assets` folder (preserving `assets/app_logo.png` and `assets/screenshots/*.png` with exact lowercase filenames — GitHub paths are case-sensitive).
-4. Click **Commit changes** directly to `main`.
-
-### Fix Option 3 — Drag-and-Drop Directly into `README.md`
-
-Edit `README.md` on GitHub and drag each PNG from File Explorer directly into the Markdown editor. GitHub will upload them to `user-attachments` and generate permanent absolute URLs automatically.
-
----
-
 ## Screenshots
 
 ### Control Center
